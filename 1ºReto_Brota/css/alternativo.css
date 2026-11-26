@@ -1,0 +1,37 @@
+/* Hoja alternativa "Alto contraste". Cargo la hoja principal y solo cambio colores y fuente. Como todo usa variables, me basta con redefinirlas */
+
+/* Traigo todos los estilos de la hoja principal */
+@import url("styles.css");
+
+/* Colores mas oscuros y fondo blanco puro para mas contraste */
+:root {
+  --base: #ffffff;
+  --arena: #f0f0f0;
+  --oliva: #1f2a10;            /* verde casi negro */
+  --terracota: #7a2a12;        /* terracota muy oscuro */
+  --terracota-oscuro: #333333;
+  --texto: #000000;
+
+  /* Fuente pensada para personas con baja vision */
+  --fuente-titulos: 'Atkinson Hyperlegible', Arial, sans-serif;
+  --fuente-texto: 'Atkinson Hyperlegible', Arial, sans-serif;
+}
+
+/* Letra un poco mas grande */
+body {
+  font-size: 1.1rem;
+}
+
+/* Titulos en negrita para que se distingan mejor */
+h1,
+h2 {
+  font-weight: 700;
+}
+
+/* Enlaces siempre subrayados, asi no dependen solo del color.
+   Pongo tambien .menu a y .carrito porque tienen mas especificidad que "a" */
+a,
+.menu a,
+.carrito {
+  text-decoration: underline;
+}

@@ -1,0 +1,504 @@
+/* - Variables (colores y fuente) */
+/* Paleta 60-30-10: blanco roto de fondo, verde oliva de marca y terracota para destacar */
+:root {
+  --base: #fbf8f3;             /* fondo (60%) */
+  --arena: #e8dcc8;            /* bloques y bordes */
+  --oliva: #5c6639;            /* color de marca (30%) */
+  --terracota: #a9472a;        /* botones y precios (10%) */
+  --terracota-oscuro: #8a3a22; /* boton al pasar el raton */
+  --texto: #33302b;
+  --blanco: #ffffff;
+
+  --fuente-titulos: 'DM Serif Display', Georgia, serif;
+  --fuente-texto: 'DM Sans', Arial, sans-serif;
+
+  --espacio: 1rem;
+  --margen-lateral: 1.25rem;   /* en escritorio lo hago mas grande */
+}
+
+
+/* - Etiquetas html*/
+
+/* El ancho incluye el padding y el borde */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--base);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin: 0.5rem 0 1rem;
+}
+
+h2 {
+  font-size: 1.8rem;
+}
+
+/* El h3 de las tarjetas va con la fuente del texto para que se lea mejor */
+h3 {
+  font-family: var(--fuente-texto);
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0;
+}
+
+a {
+  color: var(--oliva);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Borde visible cuando se navega con el teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--oliva);
+  outline-offset: 3px;
+}
+
+
+/* - Clases generales (botones y etiqueta) */
+
+/* Antes era un style="" en el HTML, ahora es una clase */
+.etiqueta {
+  color: var(--terracota);
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+}
+
+/* Boton principal */
+.boton {
+  display: inline-block;
+  background-color: var(--terracota);
+  color: var(--blanco);
+  border: 2px solid var(--terracota);
+  padding: 0.75rem 1.5rem;
+  border-radius: 30px;
+  font-family: var(--fuente-texto);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* Estados del boton */
+.boton:hover {
+  background-color: var(--terracota-oscuro);
+  border-color: var(--terracota-oscuro);
+}
+
+.boton:active {
+  transform: scale(0.97); /* Al pulsar, el boton se encoge un poco para que se note el clic */
+}
+
+.boton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Boton secundario: solo con borde */
+.boton-secundario {
+  background-color: transparent;
+  color: var(--oliva);
+  border-color: var(--oliva);
+}
+
+.boton-secundario:hover {
+  background-color: var(--oliva);
+  border-color: var(--oliva);
+  color: var(--blanco);
+}
+
+.boton-pequeno {
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* Oculta el texto a la vista pero el lector de pantalla si lo lee, por ejemplo para personas ciegas */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+
+/* - Cabecera */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;   /* logo a un lado y carrito al otro */
+  align-items: center;
+  gap: var(--espacio);
+  padding: var(--espacio) var(--margen-lateral);
+  border-bottom: 1px solid var(--arena);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  font-family: var(--fuente-titulos);
+  font-size: 1.9rem;
+  color: var(--oliva);
+}
+
+/* Nombre arriba y frase debajo */
+.logo-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+/* Frase de la marca, pequeña y con la fuente del texto */
+.lema {
+  font-family: var(--fuente-texto);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: var(--texto);
+  margin-top: 0.3rem;
+}
+
+/* En movil el menu baja a la segunda linea */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  order: 3;
+  width: 100%;
+}
+
+.menu a {
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.menu a:hover {
+  color: var(--terracota);
+  text-decoration: underline;
+}
+
+/* Pagina en la que estoy (aria-current) */
+.menu a[aria-current="page"] {
+  color: var(--terracota);
+  font-weight: 700;
+}
+
+.carrito {
+  background-color: var(--oliva);
+  color: var(--blanco);
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+
+/* - Portada */
+
+/* En movil: texto arriba y foto abajo */
+.portada {
+  display: grid;
+  grid-template-columns: 1fr; /* Una sola columna que ocupa todo el ancho (movil) . fr = fracción del espacio libre*/
+}
+
+.portada-texto {
+  padding: 2rem var(--margen-lateral);
+}
+
+.portada-texto .boton {
+  margin: 0.4rem 0.4rem 0 0;
+}
+
+.portada-imagen {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;        /* rellena sin deformar la foto */
+  object-position: top;     /* para que no se corte la cara */
+}
+
+
+/* - Filtros */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;          /* si no caben bajan a otra linea */
+  gap: 0.75rem;
+  padding: 1.5rem var(--margen-lateral) 0;
+}
+
+.chip {
+  background-color: transparent;
+  border: 1px solid var(--oliva);
+  color: var(--oliva);
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-family: var(--fuente-texto);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* Filtro seleccionado o con el raton encima */
+.chip:hover,
+.chip.activo {
+  background-color: var(--oliva);
+  color: var(--blanco);
+}
+
+
+/* - Catálogo y tarjeta */
+.catalogo-seccion {
+  padding: 0 var(--margen-lateral) 2rem;
+}
+
+/* En movil una sola columna */
+.catalogo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+/* Tarjeta de producto (se repite en todo el catalogo) */
+.tarjeta {
+  background-color: var(--blanco);
+  border: 1px solid var(--arena);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px); /* Al pasar el raton la tarjeta sube 4px (efecto de levantarse) */
+}
+
+/* Todas las fotos con la misma altura */
+.tarjeta img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Nombre a la izquierda y precio a la derecha */
+.tarjeta-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.8rem 0.8rem 0;
+}
+
+.precio {
+  color: var(--terracota);
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;      /* que el precio no se parta */
+}
+
+.tarjeta .boton {
+  align-self: flex-start;
+  margin: 0.8rem;
+}
+
+
+/* - Compromiso y opiniones */
+
+/* Franja con los tres datos de la marca */
+.compromiso {
+  display: flex;
+  flex-direction: column;     /* en movil uno debajo de otro */
+  gap: 1.2rem;
+  background-color: var(--arena);
+  padding: 2rem var(--margen-lateral);
+  text-align: center;
+}
+
+.dato strong {
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  font-size: 2rem;
+  color: var(--oliva);
+}
+
+.opiniones {
+  padding: 1rem var(--margen-lateral) 2rem;
+}
+
+blockquote {
+  margin: 0 0 1rem;
+  padding: 1rem 1.2rem;
+  background-color: var(--blanco);
+  border-left: 4px solid var(--terracota);
+}
+
+blockquote p {
+  margin: 0 0 0.4rem;
+  font-style: italic;
+}
+
+cite {
+  font-size: 0.9rem;
+  color: var(--oliva);
+}
+
+
+/* - Pie de página */
+
+/* En movil todo en columna */
+.pie {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  background-color: var(--oliva);
+  color: var(--base);
+  padding: 1.5rem var(--margen-lateral);
+}
+
+.pie div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pie a {
+  color: var(--base);
+}
+
+.redes {
+  gap: 1rem;
+}
+
+
+/* - Formulario de contacto */
+.contacto {
+  max-width: 640px;
+  margin: 0 auto;            /* centrado en la pagina */
+  padding: 1rem var(--margen-lateral) 3rem;
+}
+
+/* Cada campo: label encima y caja debajo */
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.campo label {
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 0.6rem;
+  border: 1px solid var(--oliva);
+  border-radius: 6px;
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  background-color: var(--blanco);
+}
+
+/* Casilla y texto en la misma linea */
+.campo-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.campo-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--oliva);
+}
+
+/* - Responsive - Arriba esta el diseño de movil y aqui cambio lo necesario para pantallas grandes */
+/* @media es una regla que dice "aplica estos estilos solo si se cumple una condición, normalmente la del ancho de la pantalla*/
+/* Tablet - catalogo a 2 columnas */
+@media (min-width: 600px) {
+  .catalogo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Los tres datos en fila */
+  .compromiso {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+}
+
+/* Escritorio */
+@media (min-width: 768px) {
+  :root {
+    --margen-lateral: 3rem;
+  }
+
+  h1 {
+    font-size: 3.4rem;
+  }
+
+  /* El menu sube a la linea del logo */
+  .menu {
+    order: 0;
+    width: auto;
+    margin-left: auto;
+    gap: 1.8rem;
+  }
+
+  /* Portada en dos columnas, el texto mas ancho que la foto */
+  .portada {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+  }
+
+  .portada-imagen {
+    height: 480px;
+  }
+
+  /* Catalogo a 3 columnas */
+  .catalogo {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Opiniones en dos columnas y el titulo ocupando las dos */
+  .opiniones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .opiniones h2 {
+    grid-column: 1 / -1;
+  }
+
+  /* Pie en una fila */
+  .pie {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

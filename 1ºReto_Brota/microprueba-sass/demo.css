@@ -1,0 +1,22 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 2rem;
+}
+
+.boton {
+  background-color: #a9472a;
+  color: white;
+  border: none;
+  padding: 1rem;
+}
+
+.tarjeta {
+  border: 2px solid #5c6639;
+  padding: 1rem;
+}
+.tarjeta__titulo {
+  color: #5c6639;
+}
+.tarjeta:hover {
+  transform: translateY(-2px);
+}/*# sourceMappingURL=demo.css.map */

@@ -1,0 +1,32 @@
+// Microprueba Sass: variables que uso en varias reglas.
+// Al compilar se crea demo.css, que es el que carga el navegador.
+
+$principal: #5c6639;   // verde oliva de Brota
+$acento: #a9472a;      // terracota
+$espacio: 1rem;
+
+body {
+  font-family: Arial, sans-serif;
+  padding: $espacio * 2;
+}
+
+.boton {
+  background-color: $acento;
+  color: white;
+  border: none;
+  padding: $espacio;
+}
+
+.tarjeta {
+  border: 2px solid $principal;
+  padding: $espacio;
+
+  // anidamiento: con & se crean .tarjeta__titulo y .tarjeta:hover
+  &__titulo {
+    color: $principal;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
